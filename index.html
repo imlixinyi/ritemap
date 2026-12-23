@@ -235,15 +235,6 @@
             globe = new THREE.Mesh(geometry, material);
             scene.add(globe);
 
-            // 黄铜星盘环（斜套在球外，不穿球、不是轴）
-            const ring = new THREE.Mesh(
-                new THREE.TorusGeometry(radius * 1.13, 0.4, 10, 220),
-                new THREE.MeshStandardMaterial({ color: 0x8a6535, roughness: 0.45, metalness: 0.65 })
-            );
-            ring.rotation.x = Math.PI / 2 - 0.42;
-            ring.rotation.y = 0.18;
-            scene.add(ring);
-            window.__astrolabeRing = ring;
 
             // 福建标注点
             const pos = latLngToVector3(fujianLat, fujianLng, radius + 0.8);
@@ -308,7 +299,6 @@
                 spinVelocity *= 0.94;
                 globe.rotation.x += (0.30 - globe.rotation.x) * 0.004;
             }
-            if (window.__astrolabeRing) window.__astrolabeRing.rotation.z += 0.0007;
 
             if (markerMesh && camera) {
                 const wp = new THREE.Vector3();
